@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第四章作业 - Matplotlib可视化展示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #87CEEB 0%, #B0E0E6 50%, #E0F7FA 100%);
+            color: #2C3E50;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: rgba(135, 206, 235, 0.9);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #FFFFFF;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            color: #2C3E50;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(176, 224, 230, 0.5);
+            box-shadow: 0 8px 25px rgba(135, 206, 235, 0.2);
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #4682B4;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #87CEEB;
+            padding-bottom: 10px;
+        }
+        
+        .chart-container {
+            background: linear-gradient(135deg, #F8F9FA 0%, #E3F2FD 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 8px 25px rgba(135, 206, 235, 0.3);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #B0E0E6;
+        }
+        
+        .chart-title {
+            color: #4682B4;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .info-box {
+            background: rgba(135, 206, 235, 0.2);
+            border-left: 4px solid #87CEEB;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(135, 206, 235, 0.9);
+            margin-top: 40px;
+        }
+        
+        .identifier {
+            font-family: 'Courier New', monospace;
+            background: #FFFFFF;
+            color: #4682B4;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 10px 0;
+            border: 2px solid #87CEEB;
+        }
+        
+        .code-display {
+            background: #2c2c2c;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">第四章作业</div>
+        <div class="subtitle">Matplotlib数据可视化展示</div>
+        <div class="identifier">022340608</div>
+    </div>
+    
+    <div class="container">
+        <!-- 第一节：Matplotlib配置信息 -->
+        <div class="section">
+            <div class="section-title">Matplotlib配置信息</div>
+            
+            <div class="info-box">
+                <h3>颜色名称映射表</h3>
+                <div class="code-display" id="colorNames">
+                    <!-- 颜色名称将通过JavaScript动态加载 -->
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h3>Colormaps列表</h3>
+                <div class="code-display" id="colormapsList">
+                    <!-- Colormaps将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第二节：基础图形展示 -->
+        <div class="section">
+            <div class="section-title">基础图形展示</div>
+            
+            <div class="chart-container">
+                <div class="chart-title">基础折线图</div>
+                <canvas id="basicLineChart" width="600" height="400"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">带标记的折线图</div>
+                <canvas id="markedLineChart" width="600" height="400"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">带文本标注的折线图</div>
+                <canvas id="textAnnotatedChart" width="600" height="400"></canvas>
+            </div>
+        </div>
+        
+        <!-- 第三节：综合应用案例 -->
+        <div class="section">
+            <div class="section-title">综合应用案例</div>
+            
+            <div class="chart-container">
+                <div class="chart-title">图书采购情况对比</div>
+                <canvas id="bookPurchaseChart" width="600" height="400"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">美元/人民币汇率走势</div>
+                <canvas id="exchangeRateChart" width="600" height="400"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">不同产品销售情况</div>
+                <canvas id="productSalesChart" width="600" height="400"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">最高最低温度走势</div>
+                <canvas id="temperatureChart" width="600" height="400"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">三角函数填充图</div>
+                <canvas id="trigonometryChart" width="600" height="400"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">科赫雪花</div>
+                <canvas id="kochSnowflakeChart" width="600" height="400"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <div class="identifier">022340608</div>
+        <p>第四章作业 - Matplotlib数据可视化展示</p>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
